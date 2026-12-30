@@ -1,0 +1,60 @@
+{
+  "packageId": "com.tetemod.app",
+  "host": "ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app",
+  "name": "Tete Mod",
+  "launcherName": "Tete Mod",
+  "display": "standalone",
+  "themeColor": "#090A0A",
+  "themeColorDark": "#090A0A",
+  "navigationColor": "#090A0A",
+  "navigationColorDark": "#090A0A",
+  "navigationDividerColor": "#090A0A",
+  "navigationDividerColorDark": "#090A0A",
+  "backgroundColor": "#090A0A",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 250,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "tetemod"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Canlı TV",
+      "shortName": "Canlı TV",
+      "url": "/?view=tv",
+      "chosenIconUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/pwa-192x192.png"
+    },
+    {
+      "name": "Kadranlar",
+      "shortName": "Kadran",
+      "url": "/?view=dials",
+      "chosenIconUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

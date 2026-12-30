@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  Check,
   ChevronRight,
+  Copy,
   Download,
   Gauge,
   LayoutTemplate,
@@ -58,6 +60,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [modal, setModal] = useState<ModalId>('none');
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const buildCommand = 'npm i -g @bubblewrap/cli && bubblewrap build';
+
+  const handleCopyCommand = async () => {
+    try {
+      await navigator.clipboard?.writeText(buildCommand);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -346,6 +361,43 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   multimedya ekranlarına doğrudan PWA olarak kurabilir veya Android Auto&apos;da
                   Fermata Auto gibi bir web oynatıcısıyla açabilirsiniz.
                 </p>
+
+                <div className="rounded-2xl bg-[#1C1F1D] border border-white/[0.08] p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-semibold text-white">Google Play (TWA) Paketleme</p>
+                      <p className="text-xs text-white/55 font-mono-data mt-0.5">com.tetemod.app</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyCommand()}
+                      className="min-h-[40px] px-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white flex items-center gap-1.5 shrink-0 transition-colors"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" style={{ color: settings.accentHex }} />
+                          Kopyalandı
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          Kopyala
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <div className="rounded-xl bg-[#0D0F0E] border border-white/[0.06] px-3.5 py-2.5 font-mono-data text-xs text-white/80 overflow-x-auto whitespace-nowrap">
+                    {buildCommand}
+                  </div>
+                  <p className="text-xs text-white/55 leading-relaxed">
+                    Hazır <span className="text-white/80 font-mono-data">twa-manifest.json</span>,{' '}
+                    <span className="text-white/80 font-mono-data">public/.well-known/assetlinks.json</span>{' '}
+                    ve <span className="text-white/80 font-mono-data">ANDROID_PLAY_REHBERI.md</span>{' '}
+                    dosyalarıyla <span className="text-white/80 font-mono-data">.aab</span> paketini
+                    oluşturup Google Play Console <strong>Dahili test</strong> kitaplığınıza
+                    yükleyebilirsiniz.
+                  </p>
+                </div>
               </div>
             )}
 

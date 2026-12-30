@@ -50,7 +50,11 @@ const KEYS = {
 } as const;
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewId>('home');
+  const [activeView, setActiveView] = useState<ViewId>(() => {
+    const param = new URLSearchParams(window.location.search).get('view') as ViewId | null;
+    const valid: ViewId[] = ['home', 'tv', 'music', 'radio', 'dials', 'trip', 'settings'];
+    return param && valid.includes(param) ? param : 'home';
+  });
   const [musicInitialTab, setMusicInitialTab] = useState<string | undefined>(undefined);
   const [settings, setSettings] = useState<TeteSettings>(() => ({
     ...DEFAULT_SETTINGS,

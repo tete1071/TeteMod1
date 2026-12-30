@@ -5,6 +5,7 @@ import {
   CloudSun,
   MapPin,
   Pause,
+  PhoneCall,
   Play,
   Plus,
   RotateCcw,
@@ -53,7 +54,7 @@ interface TripViewProps {
   onClearParkedCar: () => void;
 }
 
-type PanelType = 'none' | 'dj' | 'trip' | 'nearby' | 'weather' | 'addresses' | 'parked';
+type PanelType = 'none' | 'dj' | 'trip' | 'nearby' | 'weather' | 'addresses' | 'parked' | 'roadside';
 
 function formatAgo(timestamp: number): string {
   const diffMin = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
@@ -251,6 +252,25 @@ export const TripView: React.FC<TripViewProps> = ({
             <path d="M48 40L58 32" stroke="#E4B58D" strokeWidth="3" strokeLinecap="round" />
           </svg>
         </button>
+
+        {/* 7. Yol yardımı (Yol Dostu) */}
+        <button
+          type="button"
+          onClick={() => setOpenPanel('roadside')}
+          className="relative overflow-hidden rounded-[26px] bg-[#141615] hover:bg-[#191C1A] border border-white/[0.06] p-6 min-h-[124px] text-left flex items-center justify-between gap-4 transition-transform active:scale-[0.99] lg:col-span-2"
+        >
+          <div className="relative z-10">
+            <h2 className="font-display text-2xl font-semibold text-white">Yol yardımı</h2>
+            <p className="text-sm text-white/60 mt-1">112 Acil, 159 Karayolları, çekici ve lastikçi</p>
+          </div>
+          <svg viewBox="0 0 110 82" className="w-24 h-20 shrink-0" fill="none" aria-hidden="true">
+            <rect x="8" y="10" width="94" height="62" rx="16" fill="#261B16" stroke="#C08A62" strokeOpacity="0.45" strokeWidth="2" />
+            <path d="M55 21L75 56H35L55 21Z" stroke="#E3B389" strokeWidth="3" strokeLinejoin="round" />
+            <path d="M55 34V44" stroke="#E3B389" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="55" cy="50" r="2" fill="#E3B389" />
+            <circle cx="88" cy="24" r="6" fill="#9EB7A0" />
+          </svg>
+        </button>
       </div>
 
       {/* Modal Panels */}
@@ -269,7 +289,9 @@ export const TripView: React.FC<TripViewProps> = ({
                         ? 'Hava ve vakitler'
                         : openPanel === 'addresses'
                           ? 'Adreslerim'
-                          : 'Arabam nerede'}
+                          : openPanel === 'roadside'
+                            ? 'Yol yardımı'
+                            : 'Arabam nerede'}
               </h2>
               <button
                 type="button"
@@ -612,6 +634,80 @@ export const TripView: React.FC<TripViewProps> = ({
                       </button>
                     </>
                   )}
+                </div>
+              </div>
+            )}
+
+            {openPanel === 'roadside' && (
+              <div className="flex flex-col gap-3">
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Acil durum ve arıza anlarında tek dokunuşla resmi yardım hatlarını arayabilir veya
+                  en yakın çekici ve lastikçi noktalarını haritada açabilirsiniz.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a
+                    href="tel:112"
+                    className="min-h-[68px] p-4 rounded-2xl bg-[#261A17] border border-[#C08A62]/35 hover:bg-[#2E201C] flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-10 h-10 rounded-full bg-[#C08A62]/20 text-[#E3B389] flex items-center justify-center shrink-0">
+                        <PhoneCall className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">112 Acil</p>
+                        <p className="text-xs text-white/55 truncate">Ambulans, polis, itfaiye</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#E3B389] shrink-0" />
+                  </a>
+
+                  <a
+                    href="tel:159"
+                    className="min-h-[68px] p-4 rounded-2xl bg-[#1C1F1D] border border-white/[0.08] hover:bg-[#242825] flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: `${accentHex}26`, color: accentHex }}
+                      >
+                        <PhoneCall className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">159 Karayolları</p>
+                        <p className="text-xs text-white/55 truncate">Yol durumu ve ihbar hattı</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-white/50 shrink-0" />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=en+yakın+oto+çekici"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[64px] p-4 rounded-2xl bg-[#1C1F1D] hover:bg-[#242825] border border-white/[0.06] flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-white">En yakın çekici</p>
+                      <p className="text-xs text-white/55">Haritada oto kurtarma ara</p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-white/50 shrink-0" />
+                  </a>
+
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=en+yakın+lastikçi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[64px] p-4 rounded-2xl bg-[#1C1F1D] hover:bg-[#242825] border border-white/[0.06] flex items-center justify-between gap-3 transition-colors"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-white">En yakın lastikçi</p>
+                      <p className="text-xs text-white/55">Haritada mobil lastikçi ara</p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-white/50 shrink-0" />
+                  </a>
                 </div>
               </div>
             )}

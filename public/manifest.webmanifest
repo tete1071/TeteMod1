@@ -2,15 +2,35 @@
   "id": "/",
   "name": "Tete Mod — Araç İçi Sürüş Modları",
   "short_name": "Tete Mod",
-  "description": "Android Auto ve araç ekranları için sade sürüş modları, canlı hız göstergesi, ortam sesleri ve yolculuk bilgisayarı.",
+  "description": "Android Auto ve araç ekranları için canlı TV, radyo, müzik, kadranlar ve yolculuk araçları.",
   "lang": "tr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#0D0F12",
-  "background_color": "#0D0F12",
-  "categories": ["navigation", "utilities", "lifestyle"],
+  "theme_color": "#090A0A",
+  "background_color": "#090A0A",
+  "categories": ["navigation", "utilities", "entertainment"],
+  "shortcuts": [
+    {
+      "name": "Canlı TV",
+      "short_name": "Canlı TV",
+      "url": "/?view=tv",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kadranlar",
+      "short_name": "Kadran",
+      "url": "/?view=dials",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Radyo",
+      "short_name": "Radyo",
+      "url": "/?view=radio",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ],
   "icons": [
     {
       "src": "/pwa-192x192.png",
