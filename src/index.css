@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tete-sage: #9eb7a0;
+  --tete-sage-deep: #7f9a82;
+  --tete-copper: #c08a62;
+  --tete-copper-soft: rgba(192, 138, 98, 0.16);
+  --tete-accent: #9eb7a0;
+  --tete-accent-soft: rgba(158, 183, 160, 0.15);
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tete-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.tete-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tete-scroll::-webkit-scrollbar-thumb {
+  background: rgba(158, 183, 160, 0.2);
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Signature Mola Drive warm copper-border active filter pill */
+.tete-filter-active {
+  background: linear-gradient(135deg, rgba(192, 138, 98, 0.3), rgba(20, 22, 21, 0.92));
+  border-color: rgba(206, 152, 112, 0.72);
+  color: #f7f4f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pl-safe {
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+}

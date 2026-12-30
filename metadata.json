@@ -1,0 +1,6 @@
+{
+  "name": "Tete Mod",
+  "description": "Android Auto ve araç ekranları için sade, yüksek okunabilirlikli sürüş modları, canlı hız göstergesi, ortam sesleri, hızlı navigasyon ve yolculuk bilgisayarı.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": []
+}
