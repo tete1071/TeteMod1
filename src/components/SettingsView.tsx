@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Check,
   ChevronRight,
-  Copy,
   Download,
   Gauge,
   LayoutTemplate,
@@ -60,19 +58,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [modal, setModal] = useState<ModalId>('none');
   const [showIOSGuide, setShowIOSGuide] = useState(false);
-  const [copied, setCopied] = useState(false);
 
-  const buildCommand = 'npm i -g @bubblewrap/cli && bubblewrap build';
-
-  const handleCopyCommand = async () => {
-    try {
-      await navigator.clipboard?.writeText(buildCommand);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const isInsideApk =
+    typeof navigator !== 'undefined' && navigator.userAgent.includes('TeteModAPK');
 
   const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -187,6 +175,29 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <section className="flex flex-col gap-2">
         <h2 className="text-xs font-semibold tracking-wider text-white/55 px-2">UYGULAMA</h2>
         <div className="rounded-[24px] bg-[#141615] border border-white/[0.06] overflow-hidden divide-y divide-white/[0.06]">
+          {!isInsideApk && (
+            <a
+              href="/downloads/tete-mod.apk"
+              download="Tete-Mod.apk"
+              className="w-full min-h-[68px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span
+                  className="w-11 h-11 rounded-2xl text-[#0B0D0C] flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: settings.accentHex }}
+                >
+                  <Smartphone className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-semibold text-white truncate">Tete Mod APK indir</p>
+                  <p className="text-xs text-white/55 truncate mt-0.5">
+                    İmzalı Android paketi · com.tetemod.app
+                  </p>
+                </div>
+              </div>
+              <Download className="w-4 h-4 shrink-0" style={{ color: settings.accentHex }} />
+            </a>
+          )}
           <Row
             icon={Download}
             title="Yedekle ve geri yükle"
@@ -196,7 +207,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <Row
             icon={Smartphone}
             title="Güncellemeler"
-            subtitle={isInstalled ? 'Tete Mod 1.0 kurulu (PWA)' : 'Tete Mod 1.0 kurulu · Cihaza yükle'}
+            subtitle={
+              isInsideApk
+                ? 'Tete Mod 1.0 Android APK kurulu'
+                : isInstalled
+                  ? 'Tete Mod 1.0 kurulu (PWA)'
+                  : 'Tete Mod 1.0 · APK veya PWA olarak kur'
+            }
             onClick={() => setModal('updates')}
           />
         </div>
@@ -357,45 +374,35 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
                 <p className="text-xs text-white/65 leading-relaxed">
                   Tete Mod, Android Auto geniş ekran düzeniyle (sol araç çubuğu, bölünmüş canlı TV /
-                  medya ve hız kadranı) birebir uyumlu tasarlandı. Web tabanlı olduğu için Android
-                  multimedya ekranlarına doğrudan PWA olarak kurabilir veya Android Auto&apos;da
-                  Fermata Auto gibi bir web oynatıcısıyla açabilirsiniz.
+                  medya ve hız kadranı) birebir uyumlu tasarlandı. Hazır imzalı Android APK dosyasını
+                  doğrudan indirip telefonunuza veya Android multimedya ekranınıza kurabilirsiniz.
                 </p>
 
                 <div className="rounded-2xl bg-[#1C1F1D] border border-white/[0.08] p-4 flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-white">Google Play (TWA) Paketleme</p>
-                      <p className="text-xs text-white/55 font-mono-data mt-0.5">com.tetemod.app</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyCommand()}
-                      className="min-h-[40px] px-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white flex items-center gap-1.5 shrink-0 transition-colors"
+                  <div>
+                    <p className="text-sm font-semibold text-white">Android APK (İmzalı Kurulum Paketi)</p>
+                    <p className="text-xs text-white/55 font-mono-data mt-0.5">
+                      com.tetemod.app · Android 7.0+ · v1.0.0
+                    </p>
+                  </div>
+                  {!isInsideApk ? (
+                    <a
+                      href="/downloads/tete-mod.apk"
+                      download="Tete-Mod.apk"
+                      className="min-h-[48px] px-5 rounded-full text-[#0B0D0C] font-semibold text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: settings.accentHex }}
                     >
-                      {copied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" style={{ color: settings.accentHex }} />
-                          Kopyalandı
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Kopyala
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <div className="rounded-xl bg-[#0D0F0E] border border-white/[0.06] px-3.5 py-2.5 font-mono-data text-xs text-white/80 overflow-x-auto whitespace-nowrap">
-                    {buildCommand}
-                  </div>
+                      <Download className="w-4 h-4" /> Tete Mod APK indir (.apk)
+                    </a>
+                  ) : (
+                    <p className="text-xs font-medium" style={{ color: settings.accentHex }}>
+                      Şu an Tete Mod Android APK sürümünü kullanıyorsunuz.
+                    </p>
+                  )}
                   <p className="text-xs text-white/55 leading-relaxed">
-                    Hazır <span className="text-white/80 font-mono-data">twa-manifest.json</span>,{' '}
-                    <span className="text-white/80 font-mono-data">public/.well-known/assetlinks.json</span>{' '}
-                    ve <span className="text-white/80 font-mono-data">ANDROID_PLAY_REHBERI.md</span>{' '}
-                    dosyalarıyla <span className="text-white/80 font-mono-data">.aab</span> paketini
-                    oluşturup Google Play Console <strong>Dahili test</strong> kitaplığınıza
-                    yükleyebilirsiniz.
+                    Canlı TV, radyo, müzik, GPS kadranları, çevrimdışı sesler ve yol yardımı APK
+                    içine paketlenmiştir. Kurulum sırasında Android &quot;Bilinmeyen uygulamaları
+                    yükle&quot; izni isteyebilir.
                   </p>
                 </div>
               </div>
@@ -598,27 +605,39 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="p-4 rounded-2xl bg-[#1C1F1D]">
                   <p className="font-semibold text-base">Tete Mod 1.0</p>
                   <p className="text-xs text-white/55 mt-1">
-                    {isInstalled ? 'Cihaza yüklü ve çevrimdışı kullanıma hazır.' : 'En güncel sürüm çalışıyor.'}
+                    {isInsideApk
+                      ? 'Android APK sürümü (com.tetemod.app) kurulu.'
+                      : isInstalled
+                        ? 'Cihaza yüklü ve çevrimdışı kullanıma hazır.'
+                        : 'En güncel sürüm hazır · APK indirip doğrudan kurabilirsiniz.'}
                   </p>
                 </div>
-                {!isInstalled && isInstallable && (
+                {!isInsideApk && (
+                  <a
+                    href="/downloads/tete-mod.apk"
+                    download="Tete-Mod.apk"
+                    className="min-h-[48px] rounded-full text-[#0B0D0C] font-semibold text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: settings.accentHex }}
+                  >
+                    <Download className="w-4 h-4" /> Tete Mod APK indir (.apk)
+                  </a>
+                )}
+                {!isInsideApk && !isInstalled && isInstallable && (
                   <button
                     type="button"
                     onClick={() => void install()}
-                    className="min-h-[48px] rounded-full text-[#0B0D0C] font-semibold text-sm"
-                    style={{ backgroundColor: settings.accentHex }}
+                    className="min-h-[46px] rounded-full bg-white/[0.09] font-semibold text-sm"
                   >
-                    Uygulamayı cihaza yükle
+                    Ana ekrana ekle (PWA)
                   </button>
                 )}
-                {!isInstalled && isIOS && (
+                {!isInsideApk && !isInstalled && isIOS && (
                   <button
                     type="button"
                     onClick={() => setShowIOSGuide(true)}
-                    className="min-h-[48px] rounded-full text-[#0B0D0C] font-semibold text-sm"
-                    style={{ backgroundColor: settings.accentHex }}
+                    className="min-h-[46px] rounded-full bg-white/[0.09] font-semibold text-sm"
                   >
-                    Ana ekrana ekle
+                    Ana ekrana ekle (iOS)
                   </button>
                 )}
                 <button

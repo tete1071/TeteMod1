@@ -1,33 +1,15 @@
-# Tete Mod — Google Play & Android (TWA) Kurulum Rehberi
+# Tete Mod — Android APK & Kurulum Rehberi
 
-Tete Mod bir **PWA (Progressive Web App)** olarak hazırlandı. Google Play kişisel kitaplığınızda (dahili/kapalı test olarak) görünmesi için **Bubblewrap (TWA)** veya **PWABuilder** ile Android `.aab` paketine dönüştürmeniz gerekir.
+**Tete Mod** için imzalı Android kurulum paketi (`com.tetemod.app`, v1.0.0) doğrudan bu projede derlenmiştir:
 
-## 1. Yöntem: PWABuilder (En Kolay, Kodsuz)
-1. Uygulamayı yayınladıktan (Publish) sonra herkese açık HTTPS adresini kopyalayın:
-   `https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app`
-2. [pwabuilder.com](https://www.pwabuilder.com) adresine girip bağlantıyı yapıştırın.
-3. **Package for stores → Android** seçin.
-4. Paket adını **`com.tetemod.app`**, uygulama adını **`Tete Mod`** olarak bırakıp `.aab` + `.apk` paketini indirin.
+- **APK dosya yolu:** `public/downloads/tete-mod.apk` (indirme bağlantısı: `/downloads/tete-mod.apk`)
+- **Uygulama içinden indirme:** **Ayarlar → Tete Mod APK indir** (veya **Ayarlar → Android Auto / Güncellemeler**)
+- **İmza:** APK Signature Scheme v2 + v3 (doğrulanmış)
+- **Desteklenen Android sürümü:** Android 7.0 (API 24) ve üzeri
 
-## 2. Yöntem: Bubblewrap CLI (Bu Projedeki `twa-manifest.json` ile)
-Bilgisayarınızda Node.js kuruluysa proje klasöründe şu komutları çalıştırın:
+## Telefona / Araç Ekranına Doğrudan Kurulum
+1. Uygulamayı açıp **Ayarlar → Tete Mod APK indir** düğmesine dokunun.
+2. İnen `Tete-Mod.apk` dosyasına dokunun.
+3. Gerekirse **Bilinmeyen uygulamaları yükle** iznini verin ve **Yükle** deyin.
 
-```bash
-npm i -g @bubblewrap/cli
-bubblewrap init --manifest=https://ais-pre-t23pqcqoy6joxlglhn2yvh-785026393075.europe-west1.run.app/manifest.webmanifest
-bubblewrap build
-```
-
-Bu komut `app-release-bundle.aab` (Google Play için) ve `app-release-signed.apk` (telefona doğrudan kurmak için) dosyalarını üretir.
-
-## 3. Google Play Console Kişisel Kitaplığa Ekleme
-1. [play.google.com/console](https://play.google.com/console) → **Uygulama oluştur** → Ad: **Tete Mod**.
-2. **Test et ve yayınla → Dahili test** bölümüne gidip `.aab` dosyasını yükleyin.
-3. Kendi Gmail adresinizi test kullanıcısı olarak ekleyin ve verilen test bağlantısına tıklayın.
-4. Uygulama artık **Google Play kişisel kitaplığınızda** görünür ve doğrudan indirilebilir.
-
-## 4. Adres Çubuğunu Gizlemek (Digital Asset Links)
-1. Play Console → **Uygulama bütünlüğü → Uygulama imzalama** sayfasından **SHA-256 sertifika parmak izini** kopyalayın.
-2. `public/.well-known/assetlinks.json` dosyasındaki `BURAYA_PLAY_CONSOLE_APP_SIGNING_SHA256_DEGERINI_YAPISTIRIN` yerine yapıştırın ve uygulamayı yeniden yayınlayın.
-
-> **Önemli Not:** Resmi Google Play Store yalnızca Google'ın sürücü güvenliği kurallarına uyan (sürüş sırasında video oynatmayan) uygulamaları genel mağazada onaylar. Kendi **dahili test** kitaplığınızda veya **Android multimedya / APK** kullanımınızda doğrudan kurabilirsiniz.
+APK içinde canlı TV (HLS), radyo, müzik, 10 kadran teması, GPS hız/yolculuk sayacı, çevrimdışı ortam sesleri ve **Yol yardımı** (112, 159, çekici, lastikçi) eksiksiz paketlidir.

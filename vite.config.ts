@@ -27,6 +27,37 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'serve-apk-download',
+        configureServer(server) {
+          server.middlewares.use('/downloads/tete-mod.apk', (_req, res, next) => {
+            const apkPath = path.resolve(__dirname, 'public/downloads/tete-mod.apk');
+            if (!fs.existsSync(apkPath)) {
+              next();
+              return;
+            }
+            const stat = fs.statSync(apkPath);
+            res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+            res.setHeader('Content-Disposition', 'attachment; filename="Tete-Mod.apk"');
+            res.setHeader('Content-Length', String(stat.size));
+            fs.createReadStream(apkPath).pipe(res);
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use('/downloads/tete-mod.apk', (_req, res, next) => {
+            const apkPath = path.resolve(__dirname, 'dist/downloads/tete-mod.apk');
+            if (!fs.existsSync(apkPath)) {
+              next();
+              return;
+            }
+            const stat = fs.statSync(apkPath);
+            res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+            res.setHeader('Content-Disposition', 'attachment; filename="Tete-Mod.apk"');
+            res.setHeader('Content-Length', String(stat.size));
+            fs.createReadStream(apkPath).pipe(res);
+          });
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
